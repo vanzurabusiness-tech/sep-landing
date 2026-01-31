@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Your Sephora Gift Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sephora-black: #000000;
+            --sephora-white: #ffffff;
+            --sephora-cream: #faf8f5;
+            --sephora-gold: #c9a96e;
+            --sephora-rose: #e8d4d4;
+            --sephora-blush: #f5e6e0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, var(--sephora-black) 0%, #1a1a1a 50%, var(--sephora-black) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(232, 212, 212, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--sephora-gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: var(--sephora-white);
+            border-radius: 24px;
+            padding: 48px 36px;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 0.8s ease-out;
+        }
+
+        @keyframes cardFloat {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sephora-black), var(--sephora-gold), var(--sephora-black));
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeInDown 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: var(--sephora-black);
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--sephora-gold);
+        }
+
+        .headline {
+            text-align: center;
+            margin-bottom: 12px;
+            animation: fadeInDown 0.6s ease-out 0.3s both;
+        }
+
+        .headline h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--sephora-black);
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 36px;
+            letter-spacing: 0.5px;
+            animation: fadeInDown 0.6s ease-out 0.4s both;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            background: linear-gradient(135deg, var(--sephora-cream) 0%, var(--sephora-blush) 100%);
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 28px;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .step:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .step:first-child {
+            padding-top: 0;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--sephora-black);
+            color: var(--sephora-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--sephora-black);
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .promo-text {
+            text-align: center;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease-out 0.6s both;
+        }
+
+        .promo-text p {
+            font-size: 13px;
+            color: var(--sephora-gold);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .promo-text span {
+            display: inline-block;
+            margin: 0 8px;
+            color: #ccc;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px 32px;
+            background: var(--sephora-black);
+            color: var(--sephora-white);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.7s both;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .terms {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            animation: fadeInUp 0.6s ease-out 0.8s both;
+        }
+
+        .terms p {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            line-height: 1.6;
+            letter-spacing: 0.2px;
+        }
+
+        .beauty-icon {
+            position: absolute;
+            opacity: 0.04;
+            font-size: 120px;
+            right: -20px;
+            bottom: 60px;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 36px 24px;
+            }
+            
+            .logo {
+                font-size: 32px;
+                letter-spacing: 6px;
+            }
+            
+            .headline h1 {
+                font-size: 22px;
+            }
+            
+            .steps {
+                padding: 20px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkle" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 20%; right: 20%; animation-delay: 0.5s;"></div>
+    <div class="sparkle" style="bottom: 30%; left: 10%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="bottom: 15%; right: 15%; animation-delay: 1.5s;"></div>
+    <div class="sparkle" style="top: 40%; left: 5%; animation-delay: 2s;"></div>
+    <div class="sparkle" style="top: 60%; right: 8%; animation-delay: 2.5s;"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="beauty-icon">✦</div>
+            
+            <div class="logo-container">
+                <div class="logo">Sephora</div>
+            </div>
+
+            <div class="headline">
+                <h1>Unlock Your Sephora<br>$750 Gift Card</h1>
+            </div>
+
+            <p class="subtitle">Follow the steps below to claim your reward.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Enter Your Details</h3>
+                        <p>Tap continue and submit your email + basic details to set up your beauty rewards profile.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Complete 3-5 Offers</h3>
+                        <p>Choose quick beauty deals. Each completed offer credits toward your Sephora gift card.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Your Reward</h3>
+                        <p>Finish the required deals and request your gift card. Simple as that.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promo-text">
+                <p>Takes 10-15 minutes <span>•</span> More offers = better chances!</p>
+            </div>
+
+            <a href="https://gloffers.org/aff_c?offer_id=110&aff_id=167172" class="cta-button">Continue</a>
+
+            <div class="terms">
+                <p>By continuing, you agree to the sweepstakes terms. Availability may vary by location. Completing required offers is necessary to qualify for entry.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
